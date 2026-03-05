@@ -3,7 +3,7 @@ import Checkbox from 'expo-checkbox';
 
 export default function StudentCard({ id, name, course, year, enrolled, onToggle }) {
   return (
-    <View style={styles.card}>
+    <View style={[styles.card, enrolled ? styles.enrolledCard : styles.notEnrolledCard]}>
       <Text>ID: {id}</Text>
       <Text>Name: {name}</Text>
       <Text>Course: {course}</Text>
@@ -18,6 +18,23 @@ export default function StudentCard({ id, name, course, year, enrolled, onToggle
 }
 
 const styles = StyleSheet.create({
-  card: { borderWidth: 1, padding: 10, width: 260, marginBottom: 10 },
-  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 6 },
+  card: {
+    borderWidth: 1,
+    padding: 10,
+    width: 260,
+    marginBottom: 10,
+    borderColor: '#000',
+  },
+  enrolledCard: {
+    backgroundColor: 'green',
+  },
+  notEnrolledCard: {
+    backgroundColor: 'red',
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: 6,
+  },
 });
